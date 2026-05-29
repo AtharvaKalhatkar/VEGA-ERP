@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.vega.erp.controller.OutstandingController"
+            stylesheets="@../css/application.css">
+            
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <top>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Text text="Outstanding &amp; Collection Management" styleClass="title-1"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Text text="Shortcut: F7" styleClass="text-muted"/>
+            </HBox>
+            
+            <HBox spacing="20" alignment="CENTER_LEFT" styleClass="panel">
+                <padding>
+                    <Insets top="10" right="15" bottom="10" left="15"/>
+                </padding>
+                
+                <VBox spacing="5" prefWidth="300">
+                    <Label text="Search Party (Customer)"/>
+                    <TextField fx:id="partySearchField" promptText="Type Party Initials..." styleClass="large-input"/>
+                </VBox>
+
+                <Separator orientation="VERTICAL"/>
+
+                <GridPane hgap="30" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="100"/>
+                    </columnConstraints>
+                    
+                    <Label text="Total Outstanding:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Text fx:id="lblTotalOutstanding" text="₹ 0.00" styleClass="text-danger, text-bold" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    
+                    <Label text="Credit Limit:" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Text fx:id="lblCreditLimit" text="₹ 0.00" styleClass="text-bold" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    
+                    <Label text="Available Credit:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <Text fx:id="lblAvailableCredit" text="₹ 0.00" styleClass="text-success, text-bold" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    
+                    <Label text="Last Payment Date:" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                    <Text fx:id="lblLastPaymentDate" text="-" styleClass="text-bold" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                </GridPane>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnSendReminder" text="Send Auto Reminder (WhatsApp)" styleClass="btn-primary" onAction="#handleSendReminder"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" bottom="10"/>
+            </padding>
+            <TableView fx:id="outstandingGrid" VBox.vgrow="ALWAYS" styleClass="billing-grid">
+                <columns>
+                    <TableColumn fx:id="colInvNo" text="Inv No" prefWidth="120"/>
+                    <TableColumn fx:id="colDate" text="Inv Date" prefWidth="100"/>
+                    <TableColumn fx:id="colAmount" text="Bill Amount" prefWidth="120"/>
+                    <TableColumn fx:id="colPaid" text="Paid Amount" prefWidth="120"/>
+                    <TableColumn fx:id="colBalance" text="Balance" prefWidth="120"/>
+                    <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="100"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                </columns>
+            </TableView>
+            
+            <HBox spacing="15" styleClass="panel, collection-entry" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+                <Label text="Collection Entry:" styleClass="title-3"/>
+                
+                <TextField fx:id="collectionAmountField" promptText="Amount Received" prefWidth="150" styleClass="large-input"/>
+                
+                <ComboBox fx:id="paymentModeCombo" promptText="Mode" prefWidth="120">
+                    <!-- Loaded from controller -->
+                </ComboBox>
+                
+                <TextField fx:id="referenceField" promptText="Reference No (Cheque/UPI)" prefWidth="200"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Record Collection" onAction="#handleRecordCollection" styleClass="btn-success, large-btn"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="20" prefWidth="280" styleClass="side-panel">
+            <padding>
+                <Insets top="10" left="15" right="15" bottom="10"/>
+            </padding>
+            
+            <VBox spacing="10" styleClass="stats-card">
+                <Text text="Today's Analytics" styleClass="title-3"/>
+                <Separator/>
+                <VBox spacing="2">
+                    <Label text="Total Receivable Today"/>
+                    <Text fx:id="lblReceivableToday" text="₹ 0.00" styleClass="title-2, text-danger"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="Today's Collection"/>
+                    <Text fx:id="lblCollectionToday" text="₹ 0.00" styleClass="title-2, text-success"/>
+                </VBox>
+            </VBox>
+            
+            <VBox spacing="10" styleClass="stats-card" VBox.vgrow="ALWAYS">
+                <Text text="Action Shortcuts" styleClass="title-3"/>
+                <Separator/>
+                <Button text="[F1] Record Full Payment" maxWidth="Infinity" alignment="BASELINE_LEFT" styleClass="btn-shortcut"/>
+                <Button text="[F2] Send Reminder" maxWidth="Infinity" alignment="BASELINE_LEFT" styleClass="btn-shortcut"/>
+                <Button text="[F3] Print Statement" maxWidth="Infinity" alignment="BASELINE_LEFT" styleClass="btn-shortcut"/>
+                <Button text="[F4] View Ledger" maxWidth="Infinity" alignment="BASELINE_LEFT" styleClass="btn-shortcut"/>
+            </VBox>
+        </VBox>
+    </right>
+</BorderPane>

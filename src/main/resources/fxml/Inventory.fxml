@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<HBox spacing="15.0" style="-fx-background-color: #f1f5f9; -fx-padding: 10;" 
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.vega.erp.controller.InventoryController">
+
+    <!-- LEFT COLUMN: PRODUCT SEARCH & LIST -->
+    <VBox spacing="8" prefWidth="350" minWidth="300" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Product Search / Stock" style="-fx-text-fill: #0f172a; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="F8" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-padding: 2 6; -fx-background-radius: 3; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+        </HBox>
+        <TextField fx:id="productSearchField" promptText="Type initials, barcode, company..." 
+                   style="-fx-background-color: #f8fafc; -fx-text-fill: #0f172a; -fx-border-color: #94a3b8; -fx-border-radius: 3; -fx-padding: 6; -fx-font-size: 12px;"/>
+        
+        <TableView fx:id="itemTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+            <placeholder>
+                <Label text="No products found in inventory" style="-fx-text-fill: #64748b;"/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="colCode" text="Code" prefWidth="75"/>
+                <TableColumn fx:id="colName" text="Product Name" prefWidth="170"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="65" style="-fx-alignment: CENTER-RIGHT;"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- CENTER & RIGHT AREA -->
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <!-- TOP: LIVE PRODUCT STOCK PANEL -->
+        <VBox spacing="8" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Text fx:id="txtSelectedProductName" text="SELECT A PRODUCT FOR LIVE STATS" fill="#0f172a" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Text fx:id="txtSelectedProductCode" text="[CODE]" fill="#3b82f6" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <!-- Grid of Cards -->
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="20"/>
+                </columnConstraints>
+                
+                <!-- Card 1: Current Stock -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #3b82f6; -fx-border-width: 1;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Current Stock" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblCurrentStock" text="- " fill="#3b82f6" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 2: Reserved Stock -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Reserved Stock" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblReservedStock" text="0" fill="#f59e0b" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 3: Available Stock -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #10b981; -fx-border-width: 1;" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Available Stock" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblAvailableStock" text="-" fill="#10b981" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 4: Godown Stock -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <Label text="Godown Main" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblGodownStock" text="-" fill="#0f172a" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 5: Damage / Expiry -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #ef4444; -fx-border-width: 1;" GridPane.columnIndex="4" GridPane.rowIndex="0">
+                    <Label text="Damage / Expired" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblDamageStock" text="-" fill="#ef4444" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 6: Total Stock Value -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Valuation (MRP)" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblTotalStockValue" text="-" fill="#0f172a" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 7: Last Purchase Rate -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Last Purchase Rate" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblLastPurchaseRate" text="-" fill="#0d9488" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 8: Last Selling Rate -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                    <Label text="Last Selling Rate" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblLastSellingRate" text="-" fill="#3b82f6" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 9: Profit Margin -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                    <Label text="Profit Margin" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblProfitMargin" text="-" fill="#10b981" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </VBox>
+
+                <!-- Card 10: Expiry warning -->
+                <VBox spacing="2" style="-fx-background-color: #f8fafc; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                    <Label text="Expiry Status" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                    <Text fx:id="lblExpiryStatus" text="-" fill="#6366f1" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- CENTER PANELS: TABS + RIGHT ANALYTICS -->
+        <HBox spacing="15" VBox.vgrow="ALWAYS">
+            <!-- Left Side: Table tabs -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+                <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                    <tabs>
+                        <Tab text="Active Batches &amp; Schemes">
+                            <VBox spacing="8" style="-fx-padding: 8 0 0 0;">
+                                <TableView fx:id="batchGrid" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+                                    <columns>
+                                        <TableColumn fx:id="colBatchNo" text="Batch No" prefWidth="90"/>
+                                        <TableColumn fx:id="colExpiryDate" text="Expiry Date" prefWidth="90" style="-fx-alignment: CENTER;"/>
+                                        <TableColumn fx:id="colBatchQty" text="Batch Qty" prefWidth="70" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colBatchFree" text="Free Qty" prefWidth="60" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colPurchaseRate" text="Pur. Rate" prefWidth="85" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colSaleRate" text="Sale Rate" prefWidth="85" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colMRP" text="MRP" prefWidth="80" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colValuation" text="Valuation" prefWidth="95" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colGodown" text="Godown Location" prefWidth="110"/>
+                                        <TableColumn fx:id="colExpiryStatus" text="Status" prefWidth="90" style="-fx-alignment: CENTER;"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+                        <Tab text="Stock Ledger Movement History">
+                            <VBox spacing="8" style="-fx-padding: 8 0 0 0;">
+                                <TableView fx:id="movementGrid" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+                                    <columns>
+                                        <TableColumn fx:id="colMoveTimestamp" text="Timestamp" prefWidth="140"/>
+                                        <TableColumn fx:id="colMoveType" text="Movement Type" prefWidth="110" style="-fx-alignment: CENTER;"/>
+                                        <TableColumn fx:id="colMoveQty" text="Quantity" prefWidth="90" style="-fx-alignment: CENTER-RIGHT;"/>
+                                        <TableColumn fx:id="colMoveReason" text="Ledger Transaction / Document Reason" prefWidth="350"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+
+                <!-- Bottom Shortcuts -->
+                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #0f172a; -fx-padding: 6 12; -fx-background-radius: 4;">
+                    <Label text="SHORTCUT KEYS:" style="-fx-text-fill: #3b82f6; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                    <Button text="F1 Stock Adjustment" onAction="#handleStockAdjustment" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 9px; -fx-padding: 2 8; -fx-background-radius: 3;"/>
+                    <Button text="F3 Damage Entry" onAction="#handleDamageEntry" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 9px; -fx-padding: 2 8; -fx-background-radius: 3;"/>
+                    <Button text="F4 Print Summary" onAction="#handlePrintReport" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 9px; -fx-padding: 2 8; -fx-background-radius: 3;"/>
+                    <Button text="F6 Ledger Slip" onAction="#handleStockLedger" style="-fx-background-color: #6366f1; -fx-text-fill: white; -fx-font-size: 9px; -fx-padding: 2 8; -fx-background-radius: 3;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Right Side: Analytics panel -->
+            <VBox spacing="10" prefWidth="240" minWidth="200" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+                <Label text="PORTFOLIO VALUATION" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Text fx:id="lblPortfolioValuation" text="₹ 0.00" fill="#38bdf8" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                
+                <Separator style="-fx-background-color: #334155;"/>
+                
+                <Label text="⚠️ REORDER WARNINGS (&lt;100)" style="-fx-text-fill: #f59e0b; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                    <VBox fx:id="boxLowStock" spacing="6">
+                        <!-- populated from controller -->
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </VBox>
+</HBox>

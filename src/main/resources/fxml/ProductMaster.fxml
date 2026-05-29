@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+ 
+<BorderPane style="-fx-background-color: #f1f5f9; -fx-font-family: 'Segoe UI', Arial, sans-serif;" 
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.vega.erp.controller.ProductMasterController">
+ 
+    <!-- TOP HEADER BAR -->
+    <top>
+        <VBox spacing="0">
+            <!-- Classic Menu bar -->
+            <HBox style="-fx-background-color: #0f172a; -fx-padding: 6 15;" alignment="CENTER_LEFT" spacing="15">
+                <MenuBar style="-fx-background-color: transparent; -fx-padding: 0;" useSystemMenuBar="false">
+                    <menus>
+                        <Menu text="Master" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Transaction" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Stock" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Accounts" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Reports" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Utility" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </menus>
+                </MenuBar>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="8" alignment="CENTER_RIGHT">
+                    <Label text="PRODUCT MASTER [Ctrl+P]" style="-fx-text-fill: #38bdf8; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    <Button text="📊 Dashboard" onAction="#handleCloseScreen" 
+                            style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 2 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+ 
+            <!-- Search Strip and New/Edit Toolbar -->
+            <HBox style="-fx-background-color: #1e293b; -fx-padding: 8 15; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" alignment="CENTER_LEFT" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Search Product:" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="searchField" promptText="Name / Code / Barcode / HSN / Alias..." 
+                               prefWidth="220" style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-border-color: #38bdf8; -fx-border-radius: 3; -fx-padding: 4; -fx-font-size: 11px;"/>
+                </HBox>
+                
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Barcode Search:" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="barcodeSearchField" promptText="Scan Barcode..." 
+                               prefWidth="130" style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-border-color: #10b981; -fx-border-radius: 3; -fx-padding: 4; -fx-font-size: 11px;"/>
+                </HBox>
+ 
+                <Button text="🎙️ Voice" onAction="#handleVoiceSearch"
+                        style="-fx-background-color: #4b5563; -fx-text-fill: white; -fx-font-size: 11px; -fx-padding: 4 8; -fx-background-radius: 3; -fx-cursor: hand;"/>
+ 
+                <Region HBox.hgrow="ALWAYS"/>
+ 
+                <HBox spacing="6">
+                    <Button text="➕ New Product (F2)" onAction="#handleNew" 
+                            style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="📝 Edit (F3)" onAction="#handleEdit" 
+                            style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="❌ Delete (F4)" onAction="#handleDelete" 
+                            style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="📋 Duplicate" onAction="#handleDuplicate" 
+                            style="-fx-background-color: #6366f1; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="📥 Excel Import" onAction="#handleExcelImport" 
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+ 
+    <!-- MAIN BODY SECTION -->
+    <center>
+        <SplitPane dividerPositions="0.30, 0.78" style="-fx-background-color: transparent; -fx-padding: 6;">
+            
+            <!-- LEFT WORKSPACE: PRODUCT SEARCH GRID -->
+            <VBox spacing="6" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                <padding>
+                    <Insets top="8" right="8" bottom="8" left="8"/>
+                </padding>
+                <Label text="PRODUCT DIRECTORY" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                
+                <TableView fx:id="itemTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+                    <placeholder>
+                        <Label text="No Products Found in Inventory" style="-fx-text-fill: #64748b;"/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colCode" text="Code" prefWidth="60"/>
+                        <TableColumn fx:id="colName" text="Product Name" prefWidth="120"/>
+                        <TableColumn fx:id="colCompany" text="Company" prefWidth="80"/>
+                        <TableColumn fx:id="colStock" text="Stock" prefWidth="50" style="-fx-alignment: CENTER-RIGHT;"/>
+                        <TableColumn fx:id="colDealerRate" text="Dealer" prefWidth="60" style="-fx-alignment: CENTER-RIGHT;"/>
+                        <TableColumn fx:id="colMRP" text="MRP" prefWidth="60" style="-fx-alignment: CENTER-RIGHT;"/>
+                        <TableColumn fx:id="colGstRate" text="GST%" prefWidth="45" style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colBatchStatus" text="Batch" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colExpiryStatus" text="Expiry" prefWidth="70"/>
+                    </columns>
+                </TableView>
+            </VBox>
+ 
+            <!-- CENTER WORKSPACE: DENSE UNIFIED PRODUCT FORM (Screenshot 3 style) -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                <VBox spacing="6">
+                    <padding>
+                        <Insets top="8" right="10" bottom="8" left="10"/>
+                    </padding>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #0f766e; -fx-padding: 5 10; -fx-background-radius: 3;">
+                        <Label text="PRODUCT CONFIGURATION PANEL" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblFormStatus" text="VIEW MODE" style="-fx-text-fill: #f59e0b; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                    </HBox>
+ 
+                    <!-- UNIFIED HIGH DENSITY GRID FORM -->
+                    <GridPane hgap="8" vgap="4" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-padding: 8; -fx-border-width: 1;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="15"/>
+                            <ColumnConstraints percentWidth="19"/>
+                            <ColumnConstraints percentWidth="15"/>
+                            <ColumnConstraints percentWidth="19"/>
+                            <ColumnConstraints percentWidth="15"/>
+                            <ColumnConstraints percentWidth="17"/>
+                        </columnConstraints>
+                        
+                        <!-- Row 0: Basic Info -->
+                        <Label text="Product Name*" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="nameField" promptText="Enter full brand name" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="3" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Short Name" GridPane.columnIndex="4" GridPane.rowIndex="0" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="shortNameField" promptText="Abbr" GridPane.columnIndex="5" GridPane.rowIndex="0" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 1 -->
+                        <Label text="Product Code*" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="codeField" promptText="ITM-AUTO" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Barcode" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="barcodeField" promptText="EAN/UPC barcode" GridPane.columnIndex="3" GridPane.rowIndex="1" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Alias Name" GridPane.columnIndex="4" GridPane.rowIndex="1" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="aliasField" promptText="Alias / Search" GridPane.columnIndex="5" GridPane.rowIndex="1" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 2 -->
+                        <Label text="Company" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="companyField" promptText="e.g. Nestle / HUL" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Category" GridPane.columnIndex="2" GridPane.rowIndex="2" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="categoryField" promptText="e.g. Cosmetics" GridPane.columnIndex="3" GridPane.rowIndex="2" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Brand" GridPane.columnIndex="4" GridPane.rowIndex="2" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="brandField" promptText="Sub-brand" GridPane.columnIndex="5" GridPane.rowIndex="2" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 3 -->
+                        <Label text="Unit" GridPane.columnIndex="0" GridPane.rowIndex="3" style="-fx-font-size: 11px;"/>
+                        <ComboBox fx:id="unitCombo" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-font-size: 11px;"/>
+                        
+                        <Label text="Packing" GridPane.columnIndex="2" GridPane.rowIndex="3" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="packingField" promptText="e.g. 100ml" GridPane.columnIndex="3" GridPane.rowIndex="3" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="HSN Code" GridPane.columnIndex="4" GridPane.rowIndex="3" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="hsnField" promptText="8-digit HSN" GridPane.columnIndex="5" GridPane.rowIndex="3" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 4: Tax section separator -->
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="6" style="-fx-background-color: #cbd5e1; -fx-padding: 2 6; -fx-background-radius: 2;">
+                            <Label text="TAX &amp; PRICING CONFIGURATION (Marg ERP Double-Border Panel)" style="-fx-text-fill: #0f766e; -fx-font-weight: bold; -fx-font-size: 10px;"/>
+                        </HBox>
+ 
+                        <!-- Row 5 -->
+                        <Label text="GST %" GridPane.columnIndex="0" GridPane.rowIndex="5" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="gstRateField" promptText="18.00" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="CGST %" GridPane.columnIndex="2" GridPane.rowIndex="5" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="cgstField" promptText="9.00" GridPane.columnIndex="3" GridPane.rowIndex="5" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="SGST %" GridPane.columnIndex="4" GridPane.rowIndex="5" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="sgstField" promptText="9.00" GridPane.columnIndex="5" GridPane.rowIndex="5" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 6 -->
+                        <Label text="IGST %" GridPane.columnIndex="0" GridPane.rowIndex="6" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="igstField" promptText="18.00" GridPane.columnIndex="1" GridPane.rowIndex="6" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Purchase Rate" GridPane.columnIndex="2" GridPane.rowIndex="6" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="purchaseRateField" promptText="Base Cost" GridPane.columnIndex="3" GridPane.rowIndex="6" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Dealer Rate" GridPane.columnIndex="4" GridPane.rowIndex="6" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="dealerRateField" promptText="Wholesale Rate" GridPane.columnIndex="5" GridPane.rowIndex="6" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 7 -->
+                        <Label text="Retail Rate" GridPane.columnIndex="0" GridPane.rowIndex="7" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="retailRateField" promptText="Retail Rate" GridPane.columnIndex="1" GridPane.rowIndex="7" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="MRP*" GridPane.columnIndex="2" GridPane.rowIndex="7" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="mrpField" promptText="Max Retail Price" GridPane.columnIndex="3" GridPane.rowIndex="7" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Landing Cost" GridPane.columnIndex="4" GridPane.rowIndex="7" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="landingCostField" promptText="Landing Cost" GridPane.columnIndex="5" GridPane.rowIndex="7" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 8 -->
+                        <Label text="Min Sale Rate" GridPane.columnIndex="0" GridPane.rowIndex="8" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="minSaleRateField" promptText="Floor price" GridPane.columnIndex="1" GridPane.rowIndex="8" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Opening Stock" GridPane.columnIndex="2" GridPane.rowIndex="8" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="openingStockField" promptText="Qty" GridPane.columnIndex="3" GridPane.rowIndex="8" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Reorder Level" GridPane.columnIndex="4" GridPane.rowIndex="8" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="reorderField" promptText="Reorder remind" GridPane.columnIndex="5" GridPane.rowIndex="8" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 9: Options section separator -->
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.columnSpan="6" style="-fx-background-color: #cbd5e1; -fx-padding: 2 6; -fx-background-radius: 2;">
+                            <Label text="STOCK TRACKING &amp; EXPIRY SETTINGS" style="-fx-text-fill: #0f766e; -fx-font-weight: bold; -fx-font-size: 10px;"/>
+                        </HBox>
+ 
+                        <!-- Row 10 -->
+                        <Label text="Batch Appl." GridPane.columnIndex="0" GridPane.rowIndex="10" style="-fx-font-size: 11px;"/>
+                        <CheckBox fx:id="batchApplicableCheck" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+                        
+                        <Label text="Expiry Appl." GridPane.columnIndex="2" GridPane.rowIndex="10" style="-fx-font-size: 11px;"/>
+                        <CheckBox fx:id="expiryApplicableCheck" GridPane.columnIndex="3" GridPane.rowIndex="10"/>
+ 
+                        <Label text="Allow Negative" GridPane.columnIndex="4" GridPane.rowIndex="10" style="-fx-font-size: 11px;"/>
+                        <CheckBox fx:id="negativeStockCheck" GridPane.columnIndex="5" GridPane.rowIndex="10"/>
+ 
+                        <!-- Row 11 -->
+                        <Label text="Min Stock" GridPane.columnIndex="0" GridPane.rowIndex="11" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="minStockField" promptText="Min stock" GridPane.columnIndex="1" GridPane.rowIndex="11" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Max Stock" GridPane.columnIndex="2" GridPane.rowIndex="11" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="maxStockField" promptText="Max stock" GridPane.columnIndex="3" GridPane.rowIndex="11" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="FIFO Appl." GridPane.columnIndex="4" GridPane.rowIndex="11" style="-fx-font-size: 11px;"/>
+                        <CheckBox fx:id="fifoApplicableCheck" GridPane.columnIndex="5" GridPane.rowIndex="11"/>
+ 
+                        <!-- Row 12 -->
+                        <Label text="Batch No" GridPane.columnIndex="0" GridPane.rowIndex="12" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="batchNoField" promptText="BAT-01" GridPane.columnIndex="1" GridPane.rowIndex="12" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+                        
+                        <Label text="Expiry Date" GridPane.columnIndex="2" GridPane.rowIndex="12" style="-fx-font-size: 11px;"/>
+                        <DatePicker fx:id="expiryDatePicker" prefWidth="130" GridPane.columnIndex="3" GridPane.rowIndex="12" style="-fx-font-size: 11px;"/>
+ 
+                        <Label text="Shelf Life (Days)" GridPane.columnIndex="4" GridPane.rowIndex="12" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="shelfLifeField" promptText="e.g. 365" GridPane.columnIndex="5" GridPane.rowIndex="12" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 13: Schemes section separator -->
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="13" GridPane.columnSpan="6" style="-fx-background-color: #cbd5e1; -fx-padding: 2 6; -fx-background-radius: 2;">
+                            <Label text="SCHEMES &amp; TRADE DISCOUNTS" style="-fx-text-fill: #0f766e; -fx-font-weight: bold; -fx-font-size: 10px;"/>
+                        </HBox>
+ 
+                        <!-- Row 14 -->
+                        <Label text="Scheme Type" GridPane.columnIndex="0" GridPane.rowIndex="14" style="-fx-font-size: 11px;"/>
+                        <ComboBox fx:id="schemeTypeCombo" prefWidth="130" GridPane.columnIndex="1" GridPane.rowIndex="14" style="-fx-font-size: 11px;"/>
+                        
+                        <Label text="Free Qty" GridPane.columnIndex="2" GridPane.rowIndex="14" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="freeQtyField" promptText="Buy X Free Y" GridPane.columnIndex="3" GridPane.rowIndex="14" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Trade Disc %" GridPane.columnIndex="4" GridPane.rowIndex="14" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="tradeDiscField" promptText="Discount %" GridPane.columnIndex="5" GridPane.rowIndex="14" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <!-- Row 15 -->
+                        <Label text="Scheme Validity" GridPane.columnIndex="0" GridPane.rowIndex="15" style="-fx-font-size: 11px;"/>
+                        <TextField fx:id="schemeValidityField" promptText="Scheme validity remarks" GridPane.columnIndex="1" GridPane.rowIndex="15" GridPane.columnSpan="3" style="-fx-font-size: 11px; -fx-padding: 3;"/>
+ 
+                        <Label text="Media Status" GridPane.columnIndex="4" GridPane.rowIndex="15" style="-fx-font-size: 11px;"/>
+                        <Label fx:id="lblImageStatus" text="No image selected" style="-fx-text-fill: #64748b; -fx-font-size: 10px;" GridPane.columnIndex="5" GridPane.rowIndex="15"/>
+                        
+                        <!-- Row 16 -->
+                        <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="16" GridPane.columnSpan="5" style="-fx-padding: 4 0 0 0;">
+                            <Button text="📁 Upload Image" onAction="#handleImageUpload" style="-fx-font-size: 11px; -fx-background-color: #4b5563; -fx-text-fill: white; -fx-padding: 3 10;"/>
+                            <Label text="★ Double-Border high-density distributor registry ★" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-style: italic;"/>
+                        </HBox>
+                    </GridPane>
+                </VBox>
+            </ScrollPane>
+ 
+            <!-- RIGHT WORKSPACE: LIVE PRODUCT CONTEXT PANEL & SMART ANALYTICS -->
+            <VBox spacing="10" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+                <HBox alignment="CENTER_LEFT" style="-fx-border-color: #334155; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 5 0;">
+                    <Label text="LIVE PRODUCT SUMMARY" style="-fx-text-fill: #38bdf8; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                </HBox>
+ 
+                <!-- Stock indicators -->
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+                    
+                    <VBox spacing="3" style="-fx-background-color: #0f172a; -fx-padding: 6; -fx-background-radius: 3; -fx-border-color: #3b82f6; -fx-border-width: 1;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="CURRENT STOCK" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                        <Label fx:id="lblCurrentStock" text="0 PCS" style="-fx-text-fill: #38bdf8; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    
+                    <VBox spacing="3" style="-fx-background-color: #0f172a; -fx-padding: 6; -fx-background-radius: 3; -fx-border-color: #64748b; -fx-border-width: 1;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="RESERVED STOCK" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                        <Label fx:id="lblReservedStock" text="0 PCS" style="-fx-text-fill: #f59e0b; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </VBox>
+ 
+                    <VBox spacing="3" style="-fx-background-color: #0f172a; -fx-padding: 6; -fx-background-radius: 3; -fx-border-color: #10b981; -fx-border-width: 1;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="FREE STOCK" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                        <Label fx:id="lblFreeStock" text="0 PCS" style="-fx-text-fill: #10b981; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </VBox>
+ 
+                    <VBox spacing="3" style="-fx-background-color: #0f172a; -fx-padding: 6; -fx-background-radius: 3; -fx-border-color: #ef4444; -fx-border-width: 1;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="DAMAGE/EXPIRY" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                        <Label fx:id="lblDamageStock" text="0 PCS" style="-fx-text-fill: #ef4444; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </GridPane>
+ 
+                <HBox alignment="CENTER_LEFT" style="-fx-background-color: #0f172a; -fx-padding: 4; -fx-background-radius: 3;">
+                    <Label text="STOCK HEALTH:" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblStockHealthStatus" text="CRITICAL STOCK" style="-fx-text-fill: #ef4444; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                </HBox>
+ 
+                <!-- Transactional rates -->
+                <VBox spacing="5" style="-fx-background-color: #0f172a; -fx-padding: 8; -fx-background-radius: 4; -fx-border-color: #334155; -fx-border-width: 1;">
+                    <Label text="LAST TRANSACTION RATES" style="-fx-text-fill: #cbd5e1; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                    
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Last Purchase Rate:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblLastPurchaseRate" text="₹0.00" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Last Purchase Date:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblLastPurchaseDate" text="N/A" style="-fx-text-fill: white; -fx-font-size: 10px;"/>
+                    </HBox>
+ 
+                    <Separator style="-fx-background-color: #334155;"/>
+ 
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Last Sale Rate:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblLastSaleRate" text="₹0.00" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Last Sale Date:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblLastSaleDate" text="N/A" style="-fx-text-fill: white; -fx-font-size: 10px;"/>
+                    </HBox>
+                </VBox>
+ 
+                <!-- AI & SMART ANALYTICS -->
+                <VBox spacing="6" VBox.vgrow="ALWAYS" style="-fx-background-color: #0f172a; -fx-padding: 8; -fx-background-radius: 4; -fx-border-color: #334155; -fx-border-width: 1;">
+                    <Label text="✨ AI INSIGHTS &amp; ANALYTICS" style="-fx-text-fill: #38bdf8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                    
+                    <VBox spacing="4" style="-fx-padding: 4 0 0 0;">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Velocity Status:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblVelocityStatus" text="SLOW MOVING" style="-fx-text-fill: #f59e0b; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Profit Margin %:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblProfitMargin" text="0.0%" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Stock Turnover:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblStockTurnover" text="0.0x / Year" style="-fx-text-fill: white; -fx-font-size: 10px;"/>
+                        </HBox>
+                    </VBox>
+ 
+                    <Separator style="-fx-background-color: #334155;"/>
+                    <Label text="CRITICAL SYSTEM ALERTS:" style="-fx-text-fill: #cbd5e1; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                    
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                        <VBox fx:id="aiAlertsContainer" spacing="5">
+                            <Label text="• Select/create a product to retrieve AI stock analytics." wrapText="true" style="-fx-text-fill: #64748b; -fx-font-size: 10px;"/>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+            </VBox>
+        </SplitPane>
+    </center>
+ 
+    <!-- BOTTOM SHORTCUT BUTTON BAR -->
+    <bottom>
+        <VBox spacing="0" style="-fx-background-color: #0f172a; -fx-border-color: #334155; -fx-border-width: 1 0 0 0;">
+            <!-- Buttons row -->
+            <HBox spacing="8" style="-fx-padding: 8 15;" alignment="CENTER_LEFT">
+                <Button text="F1 Save" onAction="#handleSave" 
+                        style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F2 New" onAction="#handleNew" 
+                        style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F3 Edit" onAction="#handleEdit" 
+                        style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F4 Delete" onAction="#handleDelete" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F5 Barcode Print" onAction="#handleBarcodePrint" 
+                        style="-fx-background-color: #6366f1; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F6 Stock Ledger" onAction="#handleStockLedger" 
+                        style="-fx-background-color: #4b5563; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F7 Batch Details" onAction="#handleBatchDetails" 
+                        style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F8 Price History" onAction="#handlePriceHistory" 
+                        style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="❌ Close (Esc)" onAction="#handleCloseScreen" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+            </HBox>
+            
+            <!-- Shortcut description legends -->
+            <HBox style="-fx-background-color: #020617; -fx-padding: 4 15;" alignment="CENTER_LEFT" spacing="15">
+                <Label text="SHORTCUT KEYS:" style="-fx-text-fill: #3b82f6; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label text="[F1] Save Item" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F2] New Form" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F3] Edit Form" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F4] Delete Item" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F5] Print Barcodes" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F6] Ledger Logs" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F7] Batches &amp; Expiries" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F8] Historical Prices" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[Enter] Next Field" style="-fx-text-fill: #10b981; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label text="[Esc] Close Screen" style="-fx-text-fill: #f43f5e; -fx-font-size: 9px;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+ 
+</BorderPane>

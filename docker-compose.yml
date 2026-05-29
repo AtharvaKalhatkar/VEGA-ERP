@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16
+    container_name: vega_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: vega_erp
+    ports:
+      - "5433:5432"
+    volumes:
+      - vega_pg_data_new:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  vega_pg_data_new:

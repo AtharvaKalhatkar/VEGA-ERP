@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<SplitPane dividerPositions="0.6" style="-fx-background-color: #0b0f19; -fx-box-border: transparent;" xmlns:fx="http://javafx.com/fxml" fx:controller="com.vega.erp.controller.DispatchController">
+    <!-- LEFT SIDE: ROUTE & VEHICLE SELECTION + INVOICE GRID -->
+    <VBox spacing="12" style="-fx-background-color: #0b0f19;">
+        <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+        </padding>
+        <!-- TOP CONTROLS PANEL -->
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #111827; -fx-background-radius: 8; -fx-border-color: #1f2937; -fx-border-radius: 8; -fx-padding: 12;">
+            <VBox spacing="4">
+                <Label text="DISPATCH DATE (F11)" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <DatePicker fx:id="dispatchDatePicker" prefWidth="140" style="-fx-background-color: #030712; -fx-text-fill: white; -fx-border-color: #374151;"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="SELECT ROUTE" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="routeCombo" prefWidth="180" promptText="Select Route..." style="-fx-background-color: #030712; -fx-text-fill: white; -fx-border-color: #374151;"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="ASSIGN VEHICLE" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="vehicleCombo" prefWidth="180" promptText="Select Vehicle..." style="-fx-background-color: #030712; -fx-text-fill: white; -fx-border-color: #374151;"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="ASSIGN DRIVER" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <ComboBox fx:id="driverCombo" prefWidth="180" promptText="Select Driver..." style="-fx-background-color: #030712; -fx-text-fill: white; -fx-border-color: #374151;"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label text="SHORTCUT KEYS:" style="-fx-text-fill: #4b5563; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label text="F1: Save Dispatch  F2: Start Trip  F3: Print Challan" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px;"/>
+            </VBox>
+        </HBox>
+
+        <!-- ROUTE INVOICES GRID -->
+        <VBox spacing="8" VBox.vgrow="ALWAYS" style="-fx-background-color: #111827; -fx-background-radius: 8; -fx-border-color: #1f2937; -fx-border-radius: 8; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Pending Delivery Invoices for Route" style="-fx-text-fill: #f3f4f6; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Move Up (▲)" onAction="#handleMoveUp" style="-fx-background-color: #374151; -fx-text-fill: white; -fx-font-size: 11px;"/>
+                <Button text="Move Down (▼)" onAction="#handleMoveDown" style="-fx-background-color: #374151; -fx-text-fill: white; -fx-font-size: 11px;"/>
+            </HBox>
+
+            <TableView fx:id="invoiceGrid" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <placeholder>
+                    <Label text="Select a route and date to load pending invoices." style="-fx-text-fill: #4b5563;"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colSeq" text="Seq" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colInvNo" text="Invoice No" prefWidth="120"/>
+                    <TableColumn fx:id="colShopName" text="Shop Name" prefWidth="160"/>
+                    <TableColumn fx:id="colArea" text="Area / Route" prefWidth="120"/>
+                    <TableColumn fx:id="colBoxes" text="Boxes" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colAmount" text="Amount (₹)" prefWidth="110" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colPaymentType" text="Pay Mode" prefWidth="90" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colOutstanding" text="Party Outstanding" prefWidth="130" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colPriority" text="Priority" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colStatus" text="Dispatch Status" prefWidth="130" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </VBox>
+
+    <!-- RIGHT SIDE: VEHICLE CAPACITY & RECONCILIATION PICKING GRID -->
+    <VBox spacing="12" style="-fx-background-color: #0b0f19;">
+        <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+        </padding>
+        <!-- TOP: LIVE TRIP PERFORMANCE & CAPACITY KPI -->
+        <VBox spacing="10" style="-fx-background-color: #111827; -fx-background-radius: 8; -fx-border-color: #1f2937; -fx-border-radius: 8; -fx-padding: 15;">
+            <Label text="LIVE VEHICLE TRIP LOADING SUMMARY" style="-fx-text-fill: #9ca3af; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <VBox spacing="2">
+                    <Label text="Total Dispatch Bills" style="-fx-text-fill: #6b7280; -fx-font-size: 11px;"/>
+                    <Text fx:id="txtTripBills" text="0 Invoices" fill="#f9fafb" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Separator orientation="VERTICAL" style="-fx-background-color: #1f2937; -fx-pref-height: 30;"/>
+                <VBox spacing="2">
+                    <Label text="Total Target Load" style="-fx-text-fill: #6b7280; -fx-font-size: 11px;"/>
+                    <Text fx:id="txtTripBoxes" text="0 / 80 Boxes" fill="#3b82f6" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Separator orientation="VERTICAL" style="-fx-background-color: #1f2937; -fx-pref-height: 30;"/>
+                <VBox spacing="2">
+                    <Label text="Trip Gross Value" style="-fx-text-fill: #6b7280; -fx-font-size: 11px;"/>
+                    <Text fx:id="txtTripValue" text="₹ 0.00" fill="#10b981" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="5" style="-fx-padding: 5 0 0 0;">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Vehicle Capacity Used" style="-fx-text-fill: #9ca3af; -fx-font-size: 11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblCapacityPct" text="0%" style="-fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                </HBox>
+                <ProgressBar fx:id="barCapacity" progress="0.0" maxWidth="Infinity" style="-fx-accent: #10b981; -fx-pref-height: 8;"/>
+            </VBox>
+        </VBox>
+
+        <!-- MIDDLE: SMART PICKING / LOADING LIST -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: #111827; -fx-background-radius: 8; -fx-border-color: #1f2937; -fx-border-radius: 8; -fx-padding: 15;">
+            <Label text="Warehouse Picking List (Double Click to Scan / Load)" style="-fx-text-fill: #f3f4f6; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+            
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBarcodeScanner" promptText="Simulate Barcode Scan (e.g. 89010300)" HBox.hgrow="ALWAYS"
+                           style="-fx-background-color: #030712; -fx-text-fill: white; -fx-border-color: #374151; -fx-padding: 6;"/>
+                <Button text="Scan" onAction="#handleBarcodeScan" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 12;"/>
+            </HBox>
+
+            <TableView fx:id="pickingGrid" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <placeholder>
+                    <Label text="No products scheduled for dispatch loading." style="-fx-text-fill: #4b5563;"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colProductName" text="Product Name" prefWidth="170"/>
+                    <TableColumn fx:id="colBatchNo" text="Batch" prefWidth="90"/>
+                    <TableColumn fx:id="colQtyToLoad" text="Target" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colQtyLoaded" text="Loaded" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colLoadingStatus" text="Status" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- BOTTOM ACTION CONTROLS -->
+        <VBox spacing="8">
+            <Button fx:id="btnStartTrip" text="🔒 START DELIVERY TRIP (F2)" onAction="#handleStartTrip" maxWidth="Infinity"
+                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10; -fx-font-size: 13px; -fx-background-radius: 4;"/>
+            <HBox spacing="10">
+                <Button text="📄 Print Challan (F3)" onAction="#handlePrintChallan" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8; -fx-background-radius: 4;"/>
+                <Button text="💾 Save Draft (F1)" onAction="#handleSaveDispatch" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8; -fx-background-radius: 4;"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</SplitPane>

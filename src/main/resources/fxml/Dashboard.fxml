@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+ 
+<ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color: #f1f5f9; -fx-background: #f1f5f9; -fx-padding: 0;" 
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.vega.erp.controller.DashboardController">
+             
+    <content>
+        <VBox spacing="6" style="-fx-padding: 6; -fx-background-color: #f1f5f9;">
+             
+            <!-- 1. TOP APP-LIKE STATUS STRIP -->
+            <HBox style="-fx-background-color: #0f172a; -fx-padding: 5 12; -fx-background-radius: 4;" alignment="CENTER_LEFT" spacing="15">
+                <Label text="VEGA ERP 🚀" style="-fx-text-fill: #38bdf8; -fx-font-weight: bold; -fx-font-size: 13px;"/>
+                <Separator orientation="VERTICAL" style="-fx-opacity: 0.2;"/>
+                <Label text="Branch: Bhiwandi Agency" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <Separator orientation="VERTICAL" style="-fx-opacity: 0.2;"/>
+                
+                <!-- Universal Search -->
+                <HBox alignment="CENTER" spacing="5" style="-fx-background-color: #1e293b; -fx-padding: 2 10; -fx-background-radius: 4; -fx-border-color: #334155; -fx-border-width: 1;">
+                    <Label text="🔍" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <TextField promptText="Search invoice, customer, HSN, mobile..." 
+                               prefWidth="300" prefHeight="20"
+                               style="-fx-background-color: transparent; -fx-text-fill: white; -fx-prompt-text-fill: #475569; -fx-padding: 1; -fx-font-size: 11px;"/>
+                </HBox>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <!-- Meta tags -->
+                <Label fx:id="lblHeaderTime" text="Date: 23/05/2026 12:58" style="-fx-text-fill: #38bdf8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                <Separator orientation="VERTICAL" style="-fx-opacity: 0.2;"/>
+                <Label text="FY: 2026-27" style="-fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            </HBox>
+ 
+            <!-- 2. TABBED MAIN WORKSPACE (Solves Vertical Overflow & Keeps Bindings) -->
+            <TabPane styleClass="floating" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 0;">
+                <tabs>
+                    <!-- TAB 1: CLASSIC MARG HOME SCREEN -->
+                    <Tab text="🏠 Classic ERP Home">
+                        <content>
+                            <GridPane hgap="8" vgap="0" style="-fx-padding: 8 0 0 0;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="48"/>
+                                    <ColumnConstraints percentWidth="22"/>
+                                </columnConstraints>
+                                
+                                <rowConstraints>
+                                    <RowConstraints valignment="TOP" vgrow="ALWAYS"/>
+                                </rowConstraints>
+                                
+                                <!-- LEFT PANEL: MOST & RECENTLY VIEWED REPORTS (Screenshot 4 Style) -->
+                                <VBox GridPane.columnIndex="0" spacing="8" style="-fx-background-color: #fdfdfd; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;">
+                                    <VBox spacing="4" style="-fx-background-color: #f1f5f9; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 3; -fx-background-radius: 3;">
+                                        <Label text="Most viewed reports" style="-fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                        <Separator style="-fx-padding: 2 0;"/>
+                                        <VBox spacing="3" style="-fx-padding: 2 0 0 5;">
+                                            <Label text="• Wholesaler Bills Register" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• Operator's Day Summary" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• Cash &amp; Bank Ledger" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• Party Outstanding List" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• HSN Tax Return Sheet" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                        </VBox>
+                                    </VBox>
+                                    
+                                    <VBox spacing="4" style="-fx-background-color: #f1f5f9; -fx-padding: 6; -fx-border-color: #e2e8f0; -fx-border-radius: 3; -fx-background-radius: 3;">
+                                        <Label text="Recently viewed reports" style="-fx-text-fill: #1e3a8a; -fx-font-weight: bold; -fx-font-size: 11px;"/>
+                                        <Separator style="-fx-padding: 2 0;"/>
+                                        <VBox spacing="3" style="-fx-padding: 2 0 0 5;">
+                                            <Label text="• Billing &amp; Invoices Grid" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• Customer Profiles Directory" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• Expiry Tracking Log" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                            <Label text="• WhatsApp Alert History" style="-fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                                        </VBox>
+                                    </VBox>
+                                    
+                                    <Separator style="-fx-padding: 4 0;"/>
+                                    <Label text="⚡ F1-Help  F5-Refresh  F10-Billing" style="-fx-text-fill: #64748b; -fx-font-style: italic; -fx-alignment: center; -fx-max-width: infinity;"/>
+                                </VBox>
+                                
+                                <!-- CENTER PANEL: WATERMARK LOGO & COMPANY INFO (Screenshot 4 Style) -->
+                                <VBox GridPane.columnIndex="1" alignment="CENTER" spacing="12" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 20;">
+                                    <Region VBox.vgrow="ALWAYS"/>
+                                    <Label text="VEGA ERP" style="-fx-text-fill: #1e3a8a; -fx-font-size: 44px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-letter-spacing: 3px;"/>
+                                    <Label text="THE BUSINESS BACKBONE" style="-fx-text-fill: #0d9488; -fx-font-size: 15px; -fx-font-weight: bold; -fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-letter-spacing: 5px;"/>
+                                    <Label text="★ India's Smartest FMCG Wholesaler OS ★" style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-font-style: italic;"/>
+                                    <Region VBox.vgrow="ALWAYS"/>
+                                    
+                                    <HBox spacing="10" alignment="BOTTOM_LEFT" style="-fx-background-color: #e2e8f0; -fx-padding: 8; -fx-background-radius: 4; -fx-border-color: #cbd5e1; -fx-border-width: 1;">
+                                        <!-- Company Info details -->
+                                        <VBox spacing="3" HBox.hgrow="ALWAYS">
+                                            <Label text="VEGA DISTRIBUTORS PVT LTD" style="-fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                            <Label text="Address: Bhiwandi wholesaling depot, Thane, MH" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                                            <Label text="GSTIN: 27ABCDE0001F1Z2 | Lic No: LIC-1421223" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                                        </VBox>
+                                        
+                                        <!-- Reserves stats -->
+                                        <VBox alignment="BOTTOM_RIGHT" spacing="2" minWidth="130">
+                                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                                <Label text="Cash Bal:" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                                                <Text fx:id="lblCashBalance" text="₹ 48,250.00" fill="#0f172a" style="-fx-font-weight: bold; -fx-font-size: 10px;"/>
+                                            </HBox>
+                                            <HBox spacing="5" alignment="CENTER_LEFT">
+                                                <Label text="Bank Bal:" style="-fx-text-fill: #475569; -fx-font-size: 10px;"/>
+                                                <Text fx:id="lblBankBalance" text="₹ 3,84,500.00" fill="#0f172a" style="-fx-font-weight: bold; -fx-font-size: 10px;"/>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                                
+                                <!-- RIGHT PANEL: FLAT SHORTCUT BUTTONS STACK (Screenshot 4 Style) -->
+                                <VBox GridPane.columnIndex="2" spacing="3" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                    <Label text="QUICK NAVIGATION" style="-fx-text-fill: #0f766e; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-max-width: infinity;"/>
+                                    <Separator style="-fx-padding: 0 0 3 0;"/>
+                                    
+                                    <Button text="Sale / New Bill (Ctrl+B)" onAction="#handleDashboardBilling" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Purchase Entry" onAction="#handleDashboardPurchase" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Outstanding Mgmt" onAction="#handleDashboardOutstanding" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Inventory Ledger" onAction="#handleDashboardInventory" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Item Master" onAction="#handleDashboardProductMaster" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Credit Note / Return" onAction="#handleDashboardSalesReturn" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Delivery Dispatch" onAction="#handleDashboardDispatch" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Bill Register" onAction="#handleDashboardBillRegister" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Party / Ledger" onAction="#handleDashboardParties" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="Business Reports" onAction="#handleDashboardReports" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ffffff; -fx-text-fill: #0f172a; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #cbd5e1; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Button text="AI Chat" onAction="#handleDashboardAiChat" maxWidth="Infinity" 
+                                            style="-fx-background-color: #fdf2f8; -fx-text-fill: #db2777; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-border-color: #fbcfe8; -fx-border-radius: 2; -fx-cursor: hand;"/>
+                                    <Separator style="-fx-padding: 2 0;"/>
+                                    <Button text="Exit System" onAction="#handleExitSystem" maxWidth="Infinity" 
+                                            style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                                </VBox>
+                            </GridPane>
+                        </content>
+                    </Tab>
+                    
+                    <!-- TAB 2: SALES & ROUTE MONITOR -->
+                    <Tab text="📊 Sales &amp; Route Monitor">
+                        <content>
+                            <VBox spacing="6" style="-fx-padding: 8 0 0 0;">
+                                <!-- Dense 8-box KPI strip -->
+                                <GridPane hgap="6" vgap="0">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                        <ColumnConstraints percentWidth="12.5"/>
+                                    </columnConstraints>
+                                    
+                                    <VBox GridPane.columnIndex="0" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #10b981; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="TODAY SALES" style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblTodaySales" text="₹ 0.00" style="-fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="1" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #3b82f6; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="TODAY COLL." style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblTodayCollection" text="₹ 0.00" style="-fx-text-fill: #3b82f6; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="2" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #ef4444; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="TOTAL OUTST." style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblOutstandingAmount" text="₹ 0.00" style="-fx-text-fill: #ef4444; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="3" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #6366f1; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="TODAY PURCH." style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblPurchaseToday" text="₹ 0.00" style="-fx-text-fill: #6366f1; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="4" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #0f766e; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="TODAY ORDERS" style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblTotalOrders" text="0 Orders" style="-fx-text-fill: #0f766e; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="5" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #f59e0b; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="PEND. DISP." style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblPendingDeliveries" text="0 Bills" style="-fx-text-fill: #f59e0b; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="6" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #b91c1c; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="LOW STOCK" style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblLowStockAlerts" text="0 Items" style="-fx-text-fill: #b91c1c; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                    
+                                    <VBox GridPane.columnIndex="7" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1 1 1 3; -fx-border-color: #cbd5e1 #cbd5e1 #cbd5e1 #ea580c; -fx-padding: 4; -fx-background-radius: 2;">
+                                        <Label text="NEAR EXPIRY" style="-fx-text-fill: #64748b; -fx-font-size: 8px; -fx-font-weight: bold;"/>
+                                        <Label fx:id="lblNearExpiryStock" text="0 Batches" style="-fx-text-fill: #ea580c; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    </VBox>
+                                </GridPane>
+                                
+                                <HBox spacing="6">
+                                    <!-- Comparative board -->
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                        <Label text="SALES &amp; COLLECTION COMPARATIVE BOARD" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <TableView fx:id="tblSalesCollection" prefHeight="110" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                            <columns>
+                                                <TableColumn fx:id="colMetricsPeriod" text="Period" prefWidth="130" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colMetricsSales" text="Sales Volume (₹)" prefWidth="130" style="-fx-alignment: CENTER-RIGHT;"/>
+                                                <TableColumn fx:id="colMetricsCollection" text="Collection Recd (₹)" prefWidth="130" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                    
+                                    <!-- Route Sales -->
+                                    <VBox spacing="4" prefWidth="300" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                        <Label text="ROUTE SALES" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <TableView fx:id="tblRouteSales" prefHeight="110" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                            <columns>
+                                                <TableColumn fx:id="colRouteName" text="Delivery Route" prefWidth="140" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colRouteSales" text="Gross Sales (₹)" prefWidth="120" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </HBox>
+                                
+                                <HBox spacing="6">
+                                    <!-- Salesman bookings -->
+                                    <VBox spacing="4" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                        <Label text="SALESMAN ORDER BOOKING SUMMARY" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <TableView fx:id="tblSalesmanBookings" prefHeight="110" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                            <columns>
+                                                <TableColumn fx:id="colSalesmanName" text="Sales Representative" prefWidth="130" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colSalesmanRoute" text="Assigned Route" prefWidth="110" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colSalesmanOrders" text="Orders" prefWidth="60" style="-fx-alignment: CENTER-RIGHT;"/>
+                                                <TableColumn fx:id="colSalesmanValue" text="Gross Amt (₹)" prefWidth="100" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                    
+                                    <!-- Dispatch Fleet -->
+                                    <VBox spacing="4" prefWidth="300" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                        <HBox alignment="CENTER_LEFT" spacing="6">
+                                            <Label text="DISPATCH FLEET" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <ProgressBar fx:id="barDeliveryCompletion" progress="0.6" prefWidth="60" prefHeight="6"/>
+                                            <Label fx:id="lblDeliveryCompletion" text="60%" style="-fx-text-fill: #0f766e; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                                        </HBox>
+                                        <TableView fx:id="tblDispatchTrips" prefHeight="110" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                            <columns>
+                                                <TableColumn fx:id="colDispatchVehicle" text="Vehicle / Fleet" prefWidth="130" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colDispatchRoute" text="Route Area" prefWidth="130" style="-fx-alignment: CENTER-LEFT;"/>
+                                                <TableColumn fx:id="colDispatchProgress" text="Status" prefWidth="120" style="-fx-alignment: CENTER;"/>
+                                            </columns>
+                                        </TableView>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- TAB 3: RISKS & ALERTS -->
+                    <Tab text="⚠️ Risks &amp; Expiries">
+                        <content>
+                            <VBox spacing="6" style="-fx-padding: 8 0 0 0;">
+                                <!-- Overdue Retailers Balances -->
+                                <VBox spacing="4" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                    <HBox alignment="CENTER_LEFT" spacing="10">
+                                        <Label text="HIGH-RISK &amp; OVERDUE RETAILER BALANCE DIRECTORY" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <HBox spacing="5" alignment="CENTER_RIGHT">
+                                            <Label text="Recovery Action:" style="-fx-text-fill: #475569; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                                            <ProgressBar fx:id="barRecovery" progress="0.35" prefWidth="100" prefHeight="6" />
+                                            <Label fx:id="lblRecoveryPct" text="35%" style="-fx-text-fill: #10b981; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                                        </HBox>
+                                    </HBox>
+                                    <TableView fx:id="tblOverdueParties" prefHeight="130" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                        <columns>
+                                            <TableColumn fx:id="colOverdueCode" text="Code" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colOverdueName" text="Shop / Retailer Name" prefWidth="180" style="-fx-alignment: CENTER-LEFT;"/>
+                                            <TableColumn fx:id="colOverdueArea" text="Area / Route" prefWidth="120" style="-fx-alignment: CENTER-LEFT;"/>
+                                            <TableColumn fx:id="colOverdueBalance" text="Outstanding (₹)" prefWidth="100" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            <TableColumn fx:id="colOverdueLimit" text="Credit Limit (₹)" prefWidth="100" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            <TableColumn fx:id="colOverdueDays" text="Age (Days)" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colOverdueStatus" text="Risk Status" prefWidth="110" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colOverdueActions" text="WhatsApp Action" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                                
+                                <!-- Inventory Alert table -->
+                                <VBox spacing="4" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6;">
+                                    <Label text="INVENTORY STOCK ALERTS &amp; EXPIRIES" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                                    <TableView fx:id="tblInventoryAlerts" prefHeight="130" style="-fx-font-size: 10px; -fx-background-color: white;">
+                                        <columns>
+                                            <TableColumn fx:id="colInvItem" text="Product Description" prefWidth="250" style="-fx-alignment: CENTER-LEFT;"/>
+                                            <TableColumn fx:id="colInvBatch" text="Batch" prefWidth="90" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colInvExpiry" text="Expiry Date" prefWidth="100" style="-fx-alignment: CENTER;"/>
+                                            <TableColumn fx:id="colInvStock" text="Stock" prefWidth="80" style="-fx-alignment: CENTER-RIGHT;"/>
+                                            <TableColumn fx:id="colInvType" text="Alert Status" prefWidth="120" style="-fx-alignment: CENTER;"/>
+                                        </columns>
+                                    </TableView>
+                                </VBox>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- TAB 4: AI INSIGHTS & NOTIFICATION LOGS -->
+                    <Tab text="🤖 AI Insights &amp; Logs">
+                        <content>
+                            <GridPane hgap="6" vgap="0" style="-fx-padding: 8 0 0 0;">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+                                
+                                <!-- AI Business Insights panel -->
+                                <VBox GridPane.columnIndex="0" spacing="6" style="-fx-background-color: #f0fdf4; -fx-border-color: #bbf7d0; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10;">
+                                    <Label text="✨ VEGA AI BUSINESS INSIGHTS" style="-fx-text-fill: #15803d; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    <Separator style="-fx-background-color: #bbf7d0;"/>
+                                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+                                        <VBox fx:id="boxAiInsights" spacing="5">
+                                            <Label text="• Maggi stock is low and may finish in 3 days." style="-fx-text-fill: #166534; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                                            <Label text="• Wada route collection efficiency has dropped by 12%." style="-fx-text-fill: #166534; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                                            <Label text="• Route Bhiwandi sales grew 15% today." style="-fx-text-fill: #166534; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                                            <Label text="• 5 Retailers have crossed their credit limits." style="-fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+                                        </VBox>
+                                    </ScrollPane>
+                                </VBox>
+                                
+                                <!-- Whatsapp notification logger -->
+                                <VBox GridPane.columnIndex="1" spacing="4" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;">
+                                    <Label text="WHATSAPP ALERTS SENT LOGGER" style="-fx-text-fill: #0f766e; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                                    <Separator/>
+                                    <ListView fx:id="lstNotifications" VBox.vgrow="ALWAYS" style="-fx-font-size: 10px; -fx-background-color: white;" />
+                                    <HBox spacing="5" alignment="CENTER" style="-fx-padding: 4 0 0 0;">
+                                        <Button text="Send Statement" onAction="#handleDashboardStatement" style="-fx-background-color: #25d366; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 4 8; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                                        <Button text="Send Invoice" onAction="#handleDashboardStatement" style="-fx-background-color: #25d366; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 4 8; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                                        <Button text="Outstanding Alert" onAction="#handleDashboardStatement" style="-fx-background-color: #b91c1c; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 4 8; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                                    </HBox>
+                                </VBox>
+                            </GridPane>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+ 
+            <!-- 3. BOTTOM QUICK ACTION ERP SHORTCUT BAR -->
+            <VBox spacing="0" style="-fx-background-color: #0f172a; -fx-background-radius: 4;">
+                <HBox alignment="CENTER" spacing="8" style="-fx-padding: 6 10; -fx-background-color: #1e293b; -fx-background-radius: 4 4 0 0;">
+                    <Button text="New Bill (Ctrl+B)" onAction="#handleDashboardBilling" 
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Purchase Entry" onAction="#handleDashboardPurchase" 
+                            style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Collection Recd" onAction="#handleDashboardOutstanding" 
+                            style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Dispatch Board" onAction="#handleDashboardDispatch" 
+                            style="-fx-background-color: #ea580c; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Stock Status" onAction="#handleDashboardInventory" 
+                            style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Party Ledger" onAction="#handleDashboardParties" 
+                            style="-fx-background-color: #4f46e5; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                    <Button text="Business Reports" onAction="#handleDashboardReports" 
+                            style="-fx-background-color: #64748b; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-cursor: hand; -fx-background-radius: 2;"/>
+                </HBox>
+                
+                <!-- Helper keys -->
+                <HBox spacing="25" alignment="CENTER" style="-fx-padding: 4 15; -fx-background-color: #0f172a; -fx-background-radius: 0 0 4 4;">
+                    <Label text="Ctrl+B: Fast Billing" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <Label text="F5: Live Refresh Board" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <Label text="Ctrl+K: AI Assistant" style="-fx-text-fill: #38bdf8; -fx-font-weight: bold; -fx-font-size: 10px;"/>
+                    <Label text="KBD: TALLY/MARG SHORTCUT COMPATIBLE" style="-fx-text-fill: #10b981; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

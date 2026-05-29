@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.vega.erp.controller.LoginController"
+      styleClass="login-container">
+    
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0"/>
+    </padding>
+
+    <Label text="VEGA ERP" styleClass="title-1"/>
+    <Label text="India's Smartest Business OS" styleClass="subtitle"/>
+    
+    <VBox spacing="10.0" maxWidth="300">
+        <Label text="Username"/>
+        <TextField fx:id="usernameField" promptText="Enter your username" styleClass="input-field"/>
+        
+        <Label text="Password"/>
+        <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="input-field"/>
+        
+        <Label fx:id="errorLabel" styleClass="error-label" textFill="red"/>
+        
+        <Button fx:id="loginButton" text="Login" onAction="#onLoginClick" styleClass="accent" maxWidth="Infinity" />
+    </VBox>
+</VBox>

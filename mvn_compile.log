@@ -1,0 +1,29 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.vega:vega-erp >--------------------------
+[INFO] Building VEGA ERP 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 6 problems were encountered while building the effective model for org.openjfx:javafx-controls:jar:21 during dependency collection step for project (use -X to see details)
+[WARNING] 6 problems were encountered while building the effective model for org.openjfx:javafx-controls:jar:20 during dependency collection step for project (use -X to see details)
+Downloading from central: https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/20/javafx-graphics-20.pom
+Progress (1): 888 B                   Downloaded from central: https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/20/javafx-graphics-20.pom (888 B at 362 B/s)
+Downloading from central: https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/20/javafx-base-20.pom
+Progress (1): 737 B                   Downloaded from central: https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/20/javafx-base-20.pom (737 B at 9.3 kB/s)
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ vega-erp ---
+[INFO] Deleting D:\VEGA ERP\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ vega-erp ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ vega-erp ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 17 source files with javac [debug release 21] to target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  41.566 s
+[INFO] Finished at: 2026-05-22T22:10:13+05:30
+[INFO] ------------------------------------------------------------------------

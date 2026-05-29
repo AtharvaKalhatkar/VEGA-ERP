@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<HBox spacing="15.0" xmlns:fx="http://javafx.com/fxml" fx:controller="com.vega.erp.controller.SalesReturnController" style="-fx-background-color: #121824;">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+
+    <!-- LEFT / MAIN PANEL: RETURN ENTRY WORKFLOW -->
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <!-- HEADER PANEL: CUSTOMER, TYPE, AND INVOICE LOOKUP -->
+        <VBox spacing="12" style="-fx-background-color: #1a2234; -fx-background-radius: 8; -fx-border-color: #2b384e; -fx-border-radius: 8; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Sales Return &amp; Damage Management" style="-fx-text-fill: #e2e8f0; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="F10" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-padding: 2 8; -fx-background-radius: 4; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="20"/>
+                </columnConstraints>
+                
+                <!-- Customer Search (Focussed by default) -->
+                <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Retailer / Shop (Search)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="customerField" promptText="Type shop name, area..."
+                               style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-prompt-text-fill: #64748b; -fx-border-color: #ef4444; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 7; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Return Type -->
+                <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Return Category" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <ComboBox fx:id="returnTypeCombo" maxWidth="Infinity"
+                              style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-border-color: #2b384e; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Original Bill Invoice No (Optional) -->
+                <VBox spacing="4" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                    <Label text="Original Bill No (Search)" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <TextField fx:id="invoiceLookupField" promptText="Type invoice number (INV-...)"
+                               style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-prompt-text-fill: #64748b; -fx-border-color: #2b384e; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 7; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Return Date -->
+                <VBox spacing="4" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                    <Label text="Return Date" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <DatePicker fx:id="returnDatePicker" maxWidth="Infinity"
+                                style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-border-color: #2b384e; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 2; -fx-font-size: 13px;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <!-- RETURN ITEMS GRID -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: #1a2234; -fx-background-radius: 8; -fx-border-color: #2b384e; -fx-border-radius: 8; -fx-padding: 15;">
+            <TableView fx:id="returnGrid" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                <placeholder>
+                    <Label text="No return entries punched yet. Add products below." style="-fx-text-fill: #64748b;"/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colSno" text="S.No" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colItemName" text="Product Description" prefWidth="240"/>
+                    <TableColumn fx:id="colOriginalQty" text="Sold Qty" prefWidth="80" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colRate" text="Rate (₹)" prefWidth="90" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colReturnQty" text="Return Qty" prefWidth="95" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colDamageQty" text="Damage Qty" prefWidth="95" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colReason" text="Return Reason" prefWidth="180"/>
+                    <TableColumn fx:id="colRowTotal" text="Credit Net (₹)" prefWidth="110" style="-fx-alignment: CENTER-RIGHT;"/>
+                </columns>
+            </TableView>
+
+            <!-- FAST DATA ENTRY ROW -->
+            <HBox spacing="10" alignment="BOTTOM_LEFT" style="-fx-background-color: #0f172a; -fx-padding: 8; -fx-background-radius: 6; -fx-border-color: #2b384e; -fx-border-radius: 6;">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Product Search" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="itemSearchField" promptText="Type product initials, code..."
+                               style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-prompt-text-fill: #64748b; -fx-border-color: transparent; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="80">
+                    <Label text="Return Qty" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <TextField fx:id="returnQtyField" promptText="0"
+                               style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: transparent; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 12px; -fx-alignment: CENTER-RIGHT;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="85">
+                    <Label text="Damage Qty" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <TextField fx:id="damageQtyField" promptText="0"
+                               style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: transparent; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 12px; -fx-alignment: CENTER-RIGHT;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="90">
+                    <Label text="Sale Rate" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <TextField fx:id="rateField" promptText="0.00"
+                               style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: transparent; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 12px; -fx-alignment: CENTER-RIGHT;"/>
+                </VBox>
+                <VBox spacing="4" prefWidth="150">
+                    <Label text="Return Reason" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
+                    <TextField fx:id="reasonField" text="Expired / Damage Return"
+                               style="-fx-background-color: #1e293b; -fx-text-fill: #f8fafc; -fx-border-color: transparent; -fx-background-radius: 4; -fx-padding: 6; -fx-font-size: 12px;"/>
+                </VBox>
+                <Button text="Add Return" onAction="#handleAddLineItem" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 15; -fx-background-radius: 4; -fx-font-size: 12px;"/>
+            </HBox>
+        </VBox>
+
+        <!-- BOTTOM STATUS PANEL: TOTALS AND KEYBOARD SHORTCUTS -->
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color: #1a2234; -fx-padding: 10 15; -fx-background-radius: 8; -fx-border-color: #2b384e; -fx-border-radius: 8;">
+            <Label text="SHORTCUT KEYS:" style="-fx-text-fill: #94a3b8; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+            <HBox spacing="4" alignment="CENTER_LEFT">
+                <Label text="F1" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-padding: 1 5; -fx-background-radius: 3; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label text="Save Return" style="-fx-text-fill: #e2e8f0; -fx-font-size: 10px;"/>
+            </HBox>
+            <HBox spacing="4" alignment="CENTER_LEFT">
+                <Label text="F2" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-padding: 1 5; -fx-background-radius: 3; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label text="Generate Credit Note" style="-fx-text-fill: #e2e8f0; -fx-font-size: 10px;"/>
+            </HBox>
+            <HBox spacing="4" alignment="CENTER_LEFT">
+                <Label text="F3" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-padding: 1 5; -fx-background-radius: 3; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label text="Print Slip" style="-fx-text-fill: #e2e8f0; -fx-font-size: 10px;"/>
+            </HBox>
+            <HBox spacing="4" alignment="CENTER_LEFT">
+                <Label text="F5" style="-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-padding: 1 5; -fx-background-radius: 3; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                <Label text="Return History" style="-fx-text-fill: #e2e8f0; -fx-font-size: 10px;"/>
+            </HBox>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Total Quantity:" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
+            <Text fx:id="lblReturnTotalItems" text="0" fill="#f8fafc" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            
+            <Label text="Return Credit Value:" style="-fx-text-fill: #94a3b8; -fx-font-size: 12px; -fx-padding: 0 0 0 10;"/>
+            <Text fx:id="lblReturnGrandTotal" text="₹ 0.00" fill="#10b981" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+
+    <!-- RIGHT PANEL: DETAILS & BALANCES -->
+    <VBox spacing="12" prefWidth="250" minWidth="230">
+        <!-- CUSTOMER RETURN HISTORY -->
+        <VBox spacing="10" style="-fx-background-color: #1a2234; -fx-background-radius: 8; -fx-border-color: #2b384e; -fx-border-radius: 8; -fx-padding: 12;">
+            <Label text="Retailer Return Summary" style="-fx-text-fill: #ef4444; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-background-color: #2b384e;"/>
+            
+            <VBox spacing="6">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Outstanding Bal" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Text fx:id="lblCreditOutstanding" text="-" fill="#cbd5e1" style="-fx-font-size: 12px;"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Credit Note Refund" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Text fx:id="lblCreditNoteStatus" text="AUTO ADJUST" fill="#10b981" style="-fx-font-weight: bold; -fx-font-size: 11px;"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Last Purchase" style="-fx-text-fill: #94a3b8; -fx-font-size: 11px;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Text fx:id="lblLastPurchaseDate" text="-" fill="#cbd5e1" style="-fx-font-size: 11px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <!-- PRODUCT STOCK ANALYTICS -->
+        <VBox spacing="10" style="-fx-background-color: #1a2234; -fx-background-radius: 8; -fx-border-color: #2b384e; -fx-border-radius: 8; -fx-padding: 12;" VBox.vgrow="ALWAYS">
+            <Label text="Product Stock Overview" style="-fx-text-fill: #ef4444; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            <Separator style="-fx-background-color: #2b384e;"/>
+            
+            <VBox spacing="8" fx:id="boxProductStats">
+                <Label text="Select returned product to view current sellable stock, damage warehouse stock and claims history."
+                       style="-fx-text-fill: #64748b; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+            </VBox>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <VBox spacing="8" style="-fx-background-color: #0f172a; -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: #2b384e; -fx-border-radius: 6;">
+                <Label text="CREDIT NOTE:" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <Label fx:id="lblStatusIndicator" style="-fx-background-color: #3b82f6; -fx-background-radius: 5; -fx-pref-width: 10; -fx-pref-height: 10;"/>
+                    <Text fx:id="txtCreditStatus" text="DRAFT RETURN" fill="#3b82f6" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</HBox>

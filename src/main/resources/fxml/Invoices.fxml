@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane style="-fx-background-color: #f1f5f9; -fx-font-family: 'Segoe UI', Arial, sans-serif;" 
+            xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" 
+            fx:controller="com.vega.erp.controller.InvoicesController">
+
+    <!-- TOP HEADER STRIP -->
+    <top>
+        <VBox spacing="0">
+            <!-- Classic top dark header bar -->
+            <HBox style="-fx-background-color: #0f172a; -fx-padding: 6 15;" alignment="CENTER_LEFT" spacing="15">
+                <MenuBar style="-fx-background-color: transparent; -fx-padding: 0;" useSystemMenuBar="false">
+                    <menus>
+                        <Menu text="Master" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Transaction" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Stock" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Accounts" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Reports" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Menu text="Utility" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    </menus>
+                </MenuBar>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="8" alignment="CENTER_RIGHT">
+                    <Label text="SALES HISTORY &amp; ALL BILLS [Ctrl+R]" style="-fx-text-fill: #38bdf8; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+                    <Button text="📊 Dashboard" onAction="#handleCloseScreen" 
+                            style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 2 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+
+            <!-- Search and Filter bar -->
+            <HBox style="-fx-background-color: #1e293b; -fx-padding: 8 15; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;" alignment="CENTER_LEFT" spacing="15">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Filter Bills:" style="-fx-text-fill: #cbd5e1; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="searchField" promptText="Type Bill No, Customer Shop, Route..." 
+                               prefWidth="250" style="-fx-background-color: #0f172a; -fx-text-fill: #f8fafc; -fx-border-color: #38bdf8; -fx-border-radius: 3; -fx-padding: 4; -fx-font-size: 11px;"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox spacing="6">
+                    <Button text="📝 Edit Bill (F1)" onAction="#handleEditBill" 
+                            style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="🖨️ Print Slip (F2)" onAction="#handlePrintBill" 
+                            style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="🟢 WhatsApp Statement" onAction="#handleWhatsAppBill" 
+                            style="-fx-background-color: #25d366; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                    <Button text="❌ Delete Bill (F4)" onAction="#handleDeleteBill" 
+                            style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 10; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- MAIN OPERATION AREA -->
+    <center>
+        <SplitPane dividerPositions="0.45" style="-fx-background-color: transparent; -fx-padding: 8;">
+            <items>
+                <!-- LEFT SIDE: HISTORICAL INVOICES Table -->
+                <VBox spacing="6" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                    <padding>
+                        <Insets top="8" right="8" bottom="8" left="8"/>
+                    </padding>
+                    <Label text="INVOICE HISTORY REGISTER" style="-fx-text-fill: #1e293b; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                    
+                    <TableView fx:id="invoicesTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+                        <placeholder>
+                            <Label text="No Historical Invoices Seeded" style="-fx-text-fill: #64748b;"/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colInvoiceNo" text="Bill Number" prefWidth="95"/>
+                            <TableColumn fx:id="colDate" text="Date" prefWidth="80"/>
+                            <TableColumn fx:id="colParty" text="Customer Name" prefWidth="130"/>
+                            <TableColumn fx:id="colTotal" text="Net Value" prefWidth="75" style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colDelivery" text="Delivery" prefWidth="75"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- RIGHT SIDE: SELECTED INVOICE ITEMS INSPECTOR -->
+                <VBox spacing="8" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 8;">
+                    <HBox alignment="CENTER_LEFT" style="-fx-background-color: #0f172a; -fx-padding: 5 10; -fx-background-radius: 3;">
+                        <Label fx:id="lblSelectedBillNo" text="BILL DETAIL VIEW" style="-fx-text-fill: #38bdf8; -fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblSelectedBillParty" text="Select a bill to view items" style="-fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold;"/>
+                    </HBox>
+
+                    <TableView fx:id="invoiceItemsGrid" VBox.vgrow="ALWAYS" style="-fx-font-size: 11px; -fx-background-color: transparent;" styleClass="striped">
+                        <placeholder>
+                            <Label text="No items to show." style="-fx-text-fill: #64748b;"/>
+                        </placeholder>
+                        <columns>
+                            <TableColumn fx:id="colItemSno" text="SNo" prefWidth="40" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colItemName" text="Product Description" prefWidth="180"/>
+                            <TableColumn fx:id="colItemHsn" text="HSN" prefWidth="70" style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colItemQty" text="Qty" prefWidth="55" style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colItemRate" text="Rate" prefWidth="75" style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colItemGst" text="GST Amt" prefWidth="65" style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colItemDisc" text="Disc Amt" prefWidth="65" style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colItemNet" text="Net Amt" prefWidth="90" style="-fx-alignment: CENTER-RIGHT;"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- Total Details Summary Card -->
+                    <GridPane hgap="10" vgap="4" style="-fx-background-color: #f8fafc; -fx-padding: 8; -fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-border-radius: 4; -fx-background-radius: 4;">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                            <ColumnConstraints percentWidth="25"/>
+                        </columnConstraints>
+                        
+                        <Label text="Gross Amount:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-text-fill: #64748b; -fx-font-size: 10px;"/>
+                        <Label fx:id="lblGrossValue" text="₹0.00" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+
+                        <Label text="GST Tax Value:" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-text-fill: #64748b; -fx-font-size: 10px;"/>
+                        <Label fx:id="lblTaxValue" text="₹0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+
+                        <Label text="Trade Discount:" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-text-fill: #64748b; -fx-font-size: 10px;"/>
+                        <Label fx:id="lblDiscountValue" text="₹0.00" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+
+                        <Label text="NET BILL VALUE:" GridPane.columnIndex="3" GridPane.rowIndex="0" style="-fx-text-fill: #0f766e; -fx-font-size: 10px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblNetValue" text="₹0.00" GridPane.columnIndex="3" GridPane.rowIndex="1" style="-fx-text-fill: #0f766e; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    </GridPane>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+
+    <!-- BOTTOM ACTION SHORTCUT BAR -->
+    <bottom>
+        <VBox spacing="0" style="-fx-background-color: #0f172a; -fx-border-color: #334155; -fx-border-width: 1 0 0 0;">
+            <!-- Buttons row -->
+            <HBox spacing="8" style="-fx-padding: 8 15;" alignment="CENTER_LEFT">
+                <Button text="F1 Edit Bill" onAction="#handleEditBill" 
+                        style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F2 Print Slip" onAction="#handlePrintBill" 
+                        style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F3 WhatsApp Remind" onAction="#handleWhatsAppBill" 
+                        style="-fx-background-color: #25d366; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                <Button text="F4 Delete Bill" onAction="#handleDeleteBill" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="❌ Close (Esc)" onAction="#handleCloseScreen" 
+                        style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 5 12; -fx-background-radius: 3; -fx-cursor: hand;"/>
+            </HBox>
+            
+            <!-- Shortcut description legends -->
+            <HBox style="-fx-background-color: #020617; -fx-padding: 4 15;" alignment="CENTER_LEFT" spacing="15">
+                <Label text="SHORTCUT KEYS:" style="-fx-text-fill: #3b82f6; -fx-font-size: 9px; -fx-font-weight: bold;"/>
+                <Label text="[F1] Edit Bill" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F2] Re-print Bill" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F3] WhatsApp Reminder" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[F4] Delete Selected Bill" style="-fx-text-fill: #94a3b8; -fx-font-size: 9px;"/>
+                <Label text="[Esc] Close Screen" style="-fx-text-fill: #f43f5e; -fx-font-size: 9px;"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
